@@ -180,6 +180,9 @@
 .er-card p { margin: 8px 0 0; }
 .er-card ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
 .er-card a { color: var(--teal); font-weight: 600; }
+.er-card ol { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 4px; }
+.er-card blockquote { margin: 8px 0 0; padding: 8px 14px; border-left: 3px solid var(--teal); background: var(--pale); color: var(--navy); font-size: 15.5px; line-height: 1.55; }
+.er-card p b { color: var(--navy); }
 .er-big { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 26px; }
 .er-call { background: var(--navy); color: #fff; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 10px; }
 .er-call small { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--mint, #8FD1C7); }
@@ -279,7 +282,7 @@
         <div class="er-call">
           <small>Office line, day or night</small>
           <a class="num" href="tel:+14172348494">417-234-8494</a>
-          <p>The office is open Monday to Friday, 8 AM to 5 PM. After hours, the same number reaches our after-hours coordinator.</p>
+          <p>This is the one number to call if you are running late, can&rsquo;t work, or can&rsquo;t finish a shift: day or night, 7 days a week, weekends and holidays too. Don&rsquo;t wait for office hours. If no one picks up, leave a voicemail and keep trying.</p>
           <div class="row"><a href="tel:+14172348494">Call</a><a href="sms:+14172348494">Text</a></div>
         </div>
         <div class="er-fall">
@@ -293,9 +296,41 @@
         </div>
       </div>
       <div class="er-grid">
-        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-x"/></svg></span><h3>Calling off</h3><ul><li>Call the office at least 4 hours before your shift.</li><li>For a shift that starts 7 to 9 AM, call by 5 PM the day before.</li><li>Never leave a client until the office says it is OK.</li></ul></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-x"/></svg></span><h3>Calling off</h3><ul><li>Call the office at least 4 hours before your shift.</li><li>For a shift that starts 7 to 9 AM, call by 5 PM the day before.</li><li>Never leave a client until the office says it is OK.</li></ul><p><a href="#attendance">When a call-off counts</a></p></div>
         <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-clock"/></svg></span><h3>Forgot to clock in or out</h3><p>Call or text the office right away with your real start and end times. We check with the client and fix it for you.</p></div>
-        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-phone"/></svg></span><h3>Running late</h3><p>Call the office as soon as you know, so we can let your client know you are on the way.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-phone"/></svg></span><h3>Running late</h3><p>Call the office as soon as you know, so we can let your client know you are on the way.</p><p><a href="#attendance">When being tardy counts</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="er-sec" id="attendance">
+    <div class="er-wrap">
+      <p class="er-kick">Attendance Standard</p>
+      <h2>Being on time and calling off</h2>
+      <p style="max-width:760px">Our clients are counting on you. When you are late or call off, someone who needs help is left waiting. Our handbook already says that being tardy or calling off a lot leads to write-ups, but it never said when. This does, so everyone knows exactly where they stand and everyone is treated the same. We send you the Attendance Standard to sign in AxisCare. This copy is here so you can look it up anytime.</p>
+      <div class="er-grid two">
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-clock"/></svg></span><h3>Being tardy</h3><p>You are tardy when you clock in 8 minutes or more after your shift starts, unless the office said OK ahead of time.</p><p>We all have a bad morning now and then, so your first 2 tardies in 90 days are just a reminder. Your 3rd one is a write-up. After that, every tardy is a write-up until you are back under 3 in 90 days.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-cal"/></svg></span><h3>Calling off with notice</h3><p>This is when you call the office at least 4 hours before your shift. If your shift starts between 7:00 AM and 9:00 AM, call us by 5:00 PM the night before.</p><p>Life happens, so your first 2 in 90 days are just a reminder. Your 3rd one is a write-up. After that, every call-off is a write-up until you are back under 3 in 90 days.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-x"/></svg></span><h3>Calling off with short notice</h3><p>If you call off with less notice than that, it is a write-up each time. Short notice is the hardest on your client, because we may not be able to find anyone to cover.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-alert"/></svg></span><h3>No call, no show</h3><p>If you miss a shift and don&rsquo;t call us, your client is left alone. Samantha or Zach will look at it that same day, and it may mean losing your job.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-doc"/></svg></span><h3>How the write-ups go</h3><p>Each write-up is one step up this list:</p><ol><li>Coaching: we sit down and talk it through, and we write it down.</li><li>Verbal warning</li><li>Written warning</li><li>Final written warning</li><li>A review of whether you keep your job</li></ol><p>Write-ups stay on your file for 12 months. Your tardies and call-offs fall off after 90 days, but the write-ups don&rsquo;t. So if you hit 3 again later, you go to the next step, not back to coaching. If something is serious, we can skip steps. The handbook says that too.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-star"/></svg></span><h3>What does not count</h3><ul><li>The office said OK before your shift.</li><li>Your client or their family cancelled.</li><li>You were in the hospital or the ER, or you had a real emergency. Let us know as soon as you can, and bring proof if you have it.</li><li>We closed or moved shifts because of the weather.</li><li>Anything to do with leave, getting hurt at work, asking for an accommodation, or a complaint you made goes straight to Samantha. It does not count until she looks at it.</li></ul></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-phone"/></svg></span><h3>How to tell us</h3><p>Always call Caring Companions at <a href="tel:+14172348494">417-234-8494</a> if you are running late, can&rsquo;t work, or can&rsquo;t finish a shift. That is the number day or night, 7 days a week, weekends and holidays too.</p><p>Telling your client, their family, or another caregiver is not the same as telling us. Finding someone to cover your shift doesn&rsquo;t make the call-off not count. Every schedule change has to be OK&rsquo;d by the office.</p></div>
+        <div class="er-card"><span class="b"><svg class="er-ico"><use href="#e-chat"/></svg></span><h3>How you will hear about it</h3><p>Your Care Coordinator will talk with you first. Then we send you the write-up in AxisCare to sign. Signing just means you got it. It does not mean you agree, and you can always add your side. Samantha or Zach approves anything from a written warning up.</p></div>
+      </div>
+      <div class="er-card" style="margin-top:18px">
+        <h3>In the handbook, word for word</h3>
+        <p><b>From section 2A, If you are unable to complete an assignment:</b></p>
+        <blockquote>&ldquo;Whenever possible, notify the office at least four (4) hours before the beginning of your shift.&rdquo;</blockquote>
+        <blockquote>&ldquo;For shifts beginning between 7:00 AM and 9:00 AM, notify the office no later than 5:00 PM the previous day, whenever reasonably possible.&rdquo;</blockquote>
+        <blockquote>&ldquo;Never leave a client without notifying the office.&rdquo;</blockquote>
+        <p><b>From section 2U, Attendance &amp; Dependability:</b></p>
+        <blockquote>&ldquo;Employees are expected to: Report to work as scheduled. Arrive on time. Complete assigned shifts. Notify the office immediately if attendance issues arise. Maintain reliable attendance.&rdquo;</blockquote>
+        <blockquote>&ldquo;A No Call / No Show occurs when an employee fails to report to work and fails to notify the company. Because this places vulnerable clients at significant risk, No Call / No Show incidents are considered serious misconduct and may result in immediate termination.&rdquo;</blockquote>
+        <blockquote>&ldquo;If you will be late: Notify the office immediately. Provide an estimated arrival time. Continue communicating if circumstances change. Repeated tardiness may result in corrective action.&rdquo;</blockquote>
+        <p><b>From section 2V, Corrective Action:</b></p>
+        <blockquote>&ldquo;Depending on the severity of the situation, corrective action may include: Coaching, Verbal Warning, Written Warning, Final Written Warning, Suspension, Termination.&rdquo;</blockquote>
+        <blockquote>&ldquo;The company reserves the right to skip any step depending upon the seriousness of the policy violation.&rdquo;</blockquote>
       </div>
     </div>
   </section>
