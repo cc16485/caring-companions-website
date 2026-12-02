@@ -244,7 +244,7 @@ export const RECORDS = [
   { id: 'K138', key: 'holidays', src: 'S8', on: '2026-11-06',
     question: 'Do you provide care on holidays?',
     alt: ['Do caregivers work on Christmas?', 'Do you charge more on holidays?', 'Is there holiday pay?', 'What about overtime?'],
-    answer: 'Yes. Care on New Year\'s Day, Easter Sunday, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving and Christmas Day is billed at time and a half. If you ask a caregiver to work more than 40 hours in a week, the extra hours are also billed at time and a half.',
+    answer: 'Yes. Care on New Year\'s Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving and Christmas Day is billed at time and a half. If you ask a caregiver to work more than 40 hours in a week, the extra hours are also billed at time and a half.',
     topics: ['holiday', 'holidays', 'time and a half', 'overtime'] },
 
   { id: 'K139', key: 'rides_appointments', src: 'S8', on: '2026-11-06',

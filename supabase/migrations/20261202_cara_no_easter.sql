@@ -1,0 +1,5 @@
+-- 2026-12-02 (her call that day): Easter Sunday is no longer a billed holiday. Seven holidays are billed at time and a half:
+-- New Year's Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving and Christmas Day.
+-- One answer changes (K138, website chat), only while it still has the old text. Same text as supabase/knowledge/cara-2026-10-27.mjs.
+update public.kb_items set answer = 'Yes. Care on New Year''s Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving and Christmas Day is billed at time and a half. If you ask a caregiver to work more than 40 hours in a week, the extra hours are also billed at time and a half.', version = version + 1, verified_on = '2026-12-02', verified_by = 'Samantha 12-02: Easter dropped from billed holidays'
+  where id = 'K138' and audience = 'public' and answer = 'Yes. Care on New Year''s Day, Easter Sunday, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving and Christmas Day is billed at time and a half. If you ask a caregiver to work more than 40 hours in a week, the extra hours are also billed at time and a half.';
