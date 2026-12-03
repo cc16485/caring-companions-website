@@ -1,16 +1,16 @@
 {
   "agreement": {
     "source": "https://cc.mo-care.com/client-folders/18-client-care-agreement.pdf",
-    "source_sha256": "9e1825a28dd15da7551cf9c71b36e6d98c1265f7dd75aeae6f1baf43f411671d",
+    "source_sha256": "746f06c600971bb31262ae9f2cd0571e21cee6d19c9b73f32bf543ee145b1862",
     "pages": 26,
-    "updated": "20261119",
+    "updated": "20261203",
     "website_file": "assets/docs/caring-companions-client-care-agreement-sample.pdf"
   },
   "handbook": {
     "source": "https://cc.mo-care.com/client-folders/16-client-handbook.pdf",
-    "source_sha256": "09643f22d7ad34c33c1165ed73031e113a2f62bbc5f6f8c93351ec6ef709ce52",
+    "source_sha256": "a98af424c57f68ce9ce0d727983929eb5b8a326c09cdecd20a6a5516c514ea4b",
     "pages": 23,
-    "updated": "20261119",
+    "updated": "20261203",
     "website_file": "assets/docs/caring-companions-client-handbook.pdf"
   }
 }
