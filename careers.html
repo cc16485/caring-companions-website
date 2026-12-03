@@ -91,7 +91,7 @@
   .cr-float cite { font-style: normal; font-size: 14.5px; font-weight: 600; color: var(--muted); }
 }
 .cr-perks { background: var(--brand-blue); }
-.cr-perks-in { max-width: var(--shell); margin: 0 auto; padding: 30px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; box-sizing: border-box; }
+.cr-perks-in { max-width: var(--shell); margin: 0 auto; padding: 30px 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; box-sizing: border-box; }
 .cr-perk { color: #CFE3F5; font-size: max(15px, var(--fs-read, 0px)); line-height: 1.45; }
 .cr-perk b { display: block; color: #fff; font-size: 17px; margin: 8px 0 2px; }
 .cr-pi { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; }
@@ -108,7 +108,7 @@
 .cr-roles { grid-template-columns: repeat(3, 1fr); }
 @media (min-width: 900px) { .cr-process { grid-template-columns: repeat(3, 1fr); } }
 .cr-role { border-radius: 18px; box-shadow: 0 4px 16px rgba(13,54,95,.05); }
-@media (max-width: 960px) { .cr-perks-in { grid-template-columns: repeat(2, 1fr); } .cr-vgrid { grid-template-columns: 1fr 1fr; } .cr-roles { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .cr-perks-in { grid-template-columns: repeat(2, 1fr); } .cr-perk:last-child:nth-child(odd) { grid-column: 1 / -1; } .cr-vgrid { grid-template-columns: 1fr 1fr; } .cr-roles { grid-template-columns: 1fr; } }
 @media (max-width: 719px) { .cr-perks-in { padding: 26px 20px; gap: 18px; } .cr-perk b { font-size: 16px; } .cr-vgrid { grid-template-columns: 1fr; } .cr-voices-in { padding: 44px 20px; } .cr-voices h2 { font-size: 28px; } .cr-go, .cr-ghost { width: 100%; text-align: center; box-sizing: border-box; } }
 .cr-vet { background:#fbf6ec; border-bottom:1px solid #ecdcbf; }
 .cr-vet-in { max-width:1100px; margin:0 auto; padding:34px 24px; display:flex; align-items:center; gap:28px; box-sizing:border-box; }
@@ -271,6 +271,8 @@
 <div class="cr-perk"><span class="cr-pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Paid orientation</b><span>From home, on your phone or computer.</span></div>
 <div class="cr-perk"><span class="cr-pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Flexible schedules</b><span>Shifts near you that fit your life.</span></div>
 <div class="cr-perk"><span class="cr-pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Insured and supported</b><span>An office team that answers.</span></div>
+<!-- 2026-12-02 Samantha: Ride to Work, our company program with Uber -->
+<div class="cr-perk"><span class="cr-pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg></span><b>Ride to Work</b><span>Car trouble? Our Uber program gets you to your shift.</span></div>
 </div>
 <section class="cr-vet"><div class="cr-vet-in">
 <div><p class="cr-vet-kick">Caring for a veteran you know?</p>
