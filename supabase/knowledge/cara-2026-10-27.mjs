@@ -3,6 +3,7 @@
 // Samantha's standing rules (Medicaid goes to Caring Companions Consumer
 // Directed Services; never say AI; no em dashes).
 // 2026-11-07: the Booking App is no longer offered (her decision). K103 drops the app line and K120 says there is no app.
+// 2026-12-03: K102 and K103 say every visit is at least 4 hours, at least once a week; less often is Early Support Visits (her rule 12-03).
 // Load with: node supabase/knowledge/build-sql.mjs > the migration.
 
 const CDS = 'our sister company, Caring Companions Consumer Directed Services, at (417) 218-2888 or caringcds.com'
@@ -23,13 +24,13 @@ export const RECORDS = [
   { id: 'K102', key: 'hourly_rates',
     question: 'How much does home care cost?',
     alt: ['What are your rates?', 'How much per hour?', 'What is the price of care?', 'How much does a caregiver cost?'],
-    answer: 'Our published rates are Wellness Care $30 an hour, Personal Care $32 an hour, and Advanced Care $34 an hour. Overnight and 24-Hour Care use the same hourly rates, based on the level of care needed. These rates are based on 8 or more hours of care a week. With fewer than 8 hours a week, the rate is $5 more an hour. An in-home assessment gives you an exact number for your schedule and needs.',
+    answer: 'Our published rates are Wellness Care $30 an hour, Personal Care $32 an hour, and Advanced Care $34 an hour. Overnight and 24-Hour Care use the same hourly rates, based on the level of care needed. Every visit is at least 4 hours, at least once a week. Want visits less often, like once a month or every other week? Our Early Support Visits are our hourly rate plus $5, with a one-time $99 setup. An in-home assessment gives you an exact number for your schedule and needs.',
     topics: ['cost', 'price', 'rate', 'hourly', 'how much'] },
 
   { id: 'K103', key: 'minimum_hours',
     question: 'What is the minimum number of hours?',
     alt: ['Is there a minimum?', 'How few hours can we book?', 'Can we get a short visit?', 'Do you have a weekly minimum?'],
-    answer: 'Visits are 4 hours or more. Our rates are based on 8 or more hours of care a week. With fewer than 8 hours a week, the rate is $5 more an hour. A visit under 4 hours, when the office can approve one, is also $5 more an hour.',
+    answer: 'Every visit is at least 4 hours, at least once a week. We do not schedule visits shorter than 4 hours. Want visits less often than weekly, like once a month or every other week? Our Early Support Visits are a 4-hour visit at our hourly rate plus $5, with a one-time $99 setup.',
     topics: ['minimum', 'hours', 'per visit', 'per week'] },
 
   { id: 'K104', key: 'medicaid',
