@@ -50,10 +50,10 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 /* Masthead */
 .mast{border-bottom:1px solid var(--line)}
 .mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.brand svg{width:46px;height:46px;flex:none;color:var(--brass)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:50px;height:50px;flex:none;color:var(--brass)}
 .brand-name{font-family:var(--display);font-size:clamp(1.25rem,3.4vw,1.5rem);line-height:1}
-.brand-sub{display:block;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-top:7px}
+.brand-sub{display:block;font-size:.8rem;line-height:1;letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
 .mast-phone{font-size:.98rem;color:var(--ink-soft)}
 .mast-phone strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
@@ -98,6 +98,24 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s, upper-roman);font-family:var(--display);font-size:1.7rem;color:var(--brass);line-height:1}
 .steps p{color:var(--ink-soft)}
+
+/* Who we are */
+.who .wrap{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+.who-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.who-photo figcaption{margin-top:12px;font-size:.95rem;color:var(--ink-soft)}
+.who-photo figcaption b{display:block;color:var(--ink);font-weight:600}
+.who-quote{font-family:var(--display);font-size:clamp(1.15rem,2.2vw,1.35rem);line-height:1.55;margin:22px 0 0;padding-left:20px;border-left:2px solid var(--brass-soft)}
+.who-facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.who-facts li{border-top:1px solid var(--line);padding-top:12px;color:var(--ink-soft);font-size:1rem}
+.who-facts b{display:block;color:var(--ink);font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:4px}
+.who-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.who-reviews figure{margin:0;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.who-reviews blockquote{margin:0;font-size:1rem;color:var(--ink)}
+.who-reviews figcaption{margin-top:10px;font-size:.9rem;color:var(--ink-soft)}
+.who-reviews .stars{color:var(--brass);letter-spacing:.1em}
+.who-links{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px}
+.who-links a{color:var(--ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--brass)}
+@media (max-width: 900px){.who .wrap{grid-template-columns:1fr;gap:32px}.who-photo{max-width:240px}.who-facts,.who-reviews{grid-template-columns:1fr}}
 
 /* Agency vs private comparison */
 .why{background:var(--paper-2);border-block:1px solid var(--line)}
@@ -390,6 +408,32 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
         <li><h3>Reserve introductions</h3><p>If you like, you can meet and approve reserve companions for vacations and the occasional day off.</p></li>
         <li><h3>An ongoing relationship</h3><p>We employ, support and check in with your companions, and we handle any future search.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <figure class="who-photo" data-rv>
+        <img src="/assets/photos/samantha-troutman.jpg" alt="Samantha Troutman, Co-Founder and CEO of Caring Companions" width="400" height="400" loading="lazy">
+        <figcaption><b>Samantha Troutman</b>Co-Founder and CEO</figcaption>
+      </figure>
+      <div>
+        <p class="label">Who we are</p>
+        <h2 id="who-h" style="margin-top:14px">Signature Live-In is offered by Caring Companions.</h2>
+        <p class="lead">Caring Companions was founded in 2017 and serves families across Missouri. We're family owned, not a franchise, and every companion is our own employee.</p>
+        <blockquote class="who-quote">&ldquo;I went into social work because I wanted to help people, and so much of that work is connecting people to the services they need. In 2017 I opened Caring Companions to do exactly that: listen to each family, understand what they need, and match them with the right caregiver.&rdquo;</blockquote>
+        <ul class="who-facts">
+          <li><b>Since 2017</b>Family owned, never a franchise</li>
+          <li><b>4.9 on Google</b>From 54 family reviews</li>
+          <li><b>Our employees</b>Background-checked, insured and bonded</li>
+        </ul>
+        <div class="who-reviews">
+          <figure><blockquote>&ldquo;Caring Companions is an outstanding company. Their caregivers have gone above and beyond during their care of my parents.&rdquo;</blockquote><figcaption><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Susan C. &middot; Google review</figcaption></figure>
+          <figure><blockquote>&ldquo;Have been very impressed with the compassionate care my parents have received in their home. The administration has also been very flexible to work with us and very responsive.&rdquo;</blockquote><figcaption><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Judy B. &middot; Google review</figcaption></figure>
+          <figure><blockquote>&ldquo;Wonderful care. They made my dad very comfortable and dealt with him using compassion and friendship.&rdquo;</blockquote><figcaption><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Debbie B. &middot; Google review</figcaption></figure>
+        </div>
+        <p class="who-links"><a href="/our-story" target="_blank" rel="noopener">Read our story at mo-care.com</a><a href="/#reviews" target="_blank" rel="noopener">See more family reviews</a></p>
+      </div>
     </div>
   </section>
 
@@ -775,5 +819,24 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
 })();
 </script>
 <script src="/assets/site-events.js"></script>
+<script>
+/* Brand lockup: spread "Signature Live-In" across the width of "Caring Companions", set in a few px on each side. */
+(function(){
+  var INSET = 6;
+  function fit(){
+    document.querySelectorAll('.brand').forEach(function(b){
+      var n = b.querySelector('.brand-name'), s = b.querySelector('.brand-sub');
+      if (!n || !s) return;
+      s.style.cssText = 'display:inline-block;letter-spacing:0;margin-right:0;padding-left:0';
+      var target = n.getBoundingClientRect().width - INSET * 2;
+      var w = s.getBoundingClientRect().width, k = s.textContent.length;
+      var ls = Math.max(0, (target - w) / (k - 1));
+      s.style.cssText = 'display:block;letter-spacing:' + ls + 'px;margin-right:' + (-ls) + 'px;padding-left:' + INSET + 'px';
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
