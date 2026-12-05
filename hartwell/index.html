@@ -81,7 +81,11 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .moments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:1040px;margin-inline:auto}
 .moments-grid figure{margin:0}
 .moments-grid img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--paper-2)}
-.moments-grid figcaption{font-family:var(--display);font-size:1.15rem;line-height:1.35;margin-top:16px;color:var(--ink);text-align:center}
+.moments-grid figcaption{margin-top:22px;text-align:center;display:grid;justify-items:center;gap:8px}
+.moments-grid .m-lab{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.moments-grid .m-t{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.3;color:var(--ink);text-wrap:balance}
+.moments-grid .m-t::after{content:"";display:block;width:44px;height:1px;background:var(--brass-soft);margin:14px auto 2px}
+.moments-grid .m-l{color:var(--ink-soft);font-size:1rem;line-height:1.55;max-width:34ch;text-wrap:pretty}
 .tiles .tile img{width:calc(100% - 32px);margin:16px 16px 0}
 .frame,.moments-grid img,.tile img{box-sizing:border-box;padding:10px;background:var(--field);border:1px solid var(--brass-soft);outline:1px solid color-mix(in srgb,var(--brass-soft) 55%,transparent);outline-offset:-6px;box-shadow:0 1px 2px rgba(31,38,33,.06),0 10px 28px -14px rgba(31,38,33,.35)}
 .tile img{padding:6px;background:var(--field);border:9px solid #B99B62;border-image:linear-gradient(135deg,#8C6A2F 0%,#E6D199 22%,#B99B62 45%,#F0DFAE 62%,#9C7838 82%,#D9BF84 100%) 1;outline:1px solid #8C6A2F;outline-offset:-15px;box-shadow:0 2px 3px rgba(31,38,33,.18),0 14px 30px -14px rgba(31,38,33,.45)}
@@ -393,10 +397,10 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
   <section class="moments" aria-label="Moments worth sharing">
     <div class="wrap">
       <div class="moments-grid" data-rv>
-        <figure><img src="/hartwell/images/life/02-national-park.jpg" alt="An older man seeing a canyon national park for the first time, his companion beside him" width="1000" height="750" loading="lazy"><figcaption>The canyon you&rsquo;ve always wanted to see</figcaption></figure>
-        <figure><img src="/hartwell/images/life/03-antiquing.jpg" alt="An older woman holding up a vintage teacup in an antique shop with her companion" width="1000" height="750" loading="lazy"><figcaption>A Saturday of antiquing</figcaption></figure>
-        <figure><img src="/hartwell/images/life/08-restaurant.jpg" alt="An older woman laughing over dessert at a restaurant with her companion" width="1000" height="750" loading="lazy"><figcaption>The new place in town</figcaption></figure>
-        <figure><img src="/hartwell/images/life/05-wedding.jpg" alt="A grandmother hugging her granddaughter, the bride, while her companion holds her wrap" width="1000" height="750" loading="lazy"><figcaption>Every family celebration</figcaption></figure>
+        <figure><img src="/hartwell/images/life/02-national-park.jpg" alt="An older man seeing a canyon national park for the first time, his companion beside him" width="1000" height="750" loading="lazy"><figcaption><span class="m-lab">Still on your list</span><span class="m-t">The canyon you&rsquo;ve always wanted to see</span><span class="m-l">Your companion plans the trip, drives the miles and shares the view.</span></figcaption></figure>
+        <figure><img src="/hartwell/images/life/03-antiquing.jpg" alt="An older woman holding up a vintage teacup in an antique shop with her companion" width="1000" height="750" loading="lazy"><figcaption><span class="m-lab">Something to look forward to</span><span class="m-t">A Saturday of antiquing</span><span class="m-l">Small towns, old shops and a good lunch on the way home.</span></figcaption></figure>
+        <figure><img src="/hartwell/images/life/08-restaurant.jpg" alt="An older woman laughing over dessert at a restaurant with her companion" width="1000" height="750" loading="lazy"><figcaption><span class="m-lab">Have something on the calendar</span><span class="m-t">The new place in town</span><span class="m-l">A long lunch, a shared dessert and someone to laugh with.</span></figcaption></figure>
+        <figure><img src="/hartwell/images/life/05-wedding.jpg" alt="A grandmother hugging her granddaughter, the bride, while her companion holds her wrap" width="1000" height="750" loading="lazy"><figcaption><span class="m-lab">Wherever it is</span><span class="m-t">Every family celebration</span><span class="m-l">A grandchild&rsquo;s wedding across the country. Your companion comes along.</span></figcaption></figure>
       </div>
     </div>
   </section>
