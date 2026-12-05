@@ -202,6 +202,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass)}
 footer{background:var(--evergreen);color:var(--on-ever-soft);font-size:.98rem}
 footer .wrap{padding-block:42px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .brand{color:var(--on-ever)}
+footer .brand-sub{color:var(--on-ever-soft)}
 footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
 
 /* Planner: cost calculator + a week with two companions (12-04) */
@@ -321,7 +322,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
   <symbol id="crest" viewBox="0 0 48 48">
     <ellipse cx="24" cy="24" rx="21" ry="22.5" fill="none" stroke="currentColor" stroke-width="1"/>
     <ellipse cx="24" cy="24" rx="18" ry="19.5" fill="none" stroke="currentColor" stroke-width=".6"/>
-    <text x="24.4" y="30.8" text-anchor="middle" font-family="Libre Baskerville, Baskerville, Georgia, serif" font-size="20" fill="currentColor">C</text>
+    <text x="24" y="31" text-anchor="middle" font-family="Libre Baskerville, Baskerville, Georgia, serif" font-size="20" fill="currentColor">S</text>
   </symbol>
   <symbol id="i-home" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 27 28 11l20 16"/><path d="M13 23v22h30V23"/><path d="M24 45V33h8v12"/><path d="M38 17v-5h4v8"/><path d="M4 45h48"/></g></symbol>
   <symbol id="i-road" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 48 27 12M34 48 29 12"/><path d="M28 18v3M28 27v4M28 37v5"/><circle cx="44" cy="14" r="5"/><path d="M6 48h44"/><path d="M8 22c4-3 8-3 11 0"/></g></symbol>
@@ -331,9 +332,9 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
 
 <header class="mast">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Caring Companions Signature Live-In">
+    <a class="brand" href="#top" aria-label="Signature Live-In by Caring Companions">
       <svg><use href="#crest"/></svg>
-      <span><span class="brand-name">Caring Companions</span><span class="brand-sub">Signature Live-In</span></span>
+      <span><span class="brand-name">Signature Live-In</span><span class="brand-sub">by Caring Companions</span></span>
     </a>
     <p class="mast-phone">Call <strong>(417) 234-8494</strong></p>
   </div>
@@ -655,8 +656,8 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
 
 <footer>
   <div class="wrap">
-    <span class="brand"><svg><use href="#crest"/></svg><span class="brand-name">Caring Companions</span></span>
-    <span>Signature Live-In · Founded in 2017 · Serving Missouri</span>
+    <span class="brand"><svg><use href="#crest"/></svg><span><span class="brand-name">Signature Live-In</span><span class="brand-sub">by Caring Companions</span></span></span>
+    <span>Caring Companions · Founded in 2017 · Serving Missouri</span>
   </div>
 </footer>
 <script src="/assets/forms.js"></script>
@@ -941,7 +942,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
 </script>
 <script src="/assets/site-events.js"></script>
 <script>
-/* Brand lockup: spread "Signature Live-In" across the width of "Caring Companions", set in a few px on each side. */
+/* Brand lockup: spread "by Caring Companions" across the width of "Signature Live-In", set in a few px on each side. */
 (function(){
   var INSET = 6;
   function fit(){
