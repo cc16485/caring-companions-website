@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://mo-care.com/hartwell/">
 <meta property="og:title" content="Hartwell Live-In by Caring Companions">
-<meta property="og:description" content="Personally selected live-in companions who complement the way you live.">
+<meta property="og:description" content="There's still so much life to live. Personally selected live-in companions for the places you still want to go and the moments you'd love to share.">
 <meta property="og:image" content="https://mo-care.com/hartwell/images/lake-porch.jpg">
 <meta property="og:url" content="https://mo-care.com/hartwell/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,10 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 /* Intro */
 .intro{border-bottom:1px solid var(--line)}
 .intro .lead{max-width:none}
+.missing{list-style:none;padding:0;margin:30px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 28px}
+.missing li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);font-size:1.08rem}
+.missing li::before{content:"";position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-4.5px;border:1.5px solid var(--brass);transform:rotate(45deg)}
+.missing-close{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.4;margin-top:30px;text-wrap:balance}
 .intro-fit{margin-top:26px;padding:18px 22px;border-left:2px solid var(--brass-soft);background:var(--paper-2);color:var(--ink-soft)}
 
 /* Lifestyle tiles */
@@ -345,8 +349,8 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
     <div class="wrap">
       <svg class="crest"><use href="#crest"/></svg>
       <p class="label">Hartwell Live-In</p>
-      <h1 id="hero-h">Your independence. Your lifestyle. Your choice.</h1>
-      <p class="lead">Personally selected live-in companions who complement the way you live.</p>
+      <h1 id="hero-h">There&rsquo;s still so much life to live.</h1>
+      <p class="lead">Personally selected live-in companions for the places you still want to go, the things you still want to do and the everyday moments you&rsquo;d love to share.</p>
       <a class="btn" href="#consult">Arrange a private consultation</a>
       <a class="hero-quiz" href="#fit">Is Hartwell Live-In right for you? Take the two-minute questionnaire</a>
       <p class="values">Discretion · Compatibility · Continuity</p>
@@ -355,11 +359,25 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
 
   <section class="intro" aria-labelledby="intro-h">
     <div class="wrap narrow">
-      <p class="label">Your life, your routines</p>
-      <h2 id="intro-h" style="margin-top:14px">Your life. Your routines. Your companion.</h2>
-      <p class="lead">You enjoy your independence. You have your own interests, your own routines and your own way of doing things.</p>
-      <p class="lead">Perhaps life would simply be more enjoyable with someone familiar to share a meal, take a drive, come along on a trip or be there at the end of the day.</p>
-      <p class="intro-fit">Hartwell Live-In is designed for people who don't need someone looking after them every moment, but would enjoy having the right person by their side. You'll need to be able to manage safely on your own for a while when your companion is away.</p>
+      <p class="label">Something to look forward to</p>
+      <h2 id="intro-h" style="margin-top:14px">What have you been missing?</h2>
+      <p class="lead">Perhaps there&rsquo;s a place you&rsquo;ve always wanted to see. A restaurant you keep meaning to try. A concert, a family wedding across the country, or friends you haven&rsquo;t seen in far too long.</p>
+      <p class="lead">Maybe it&rsquo;s the simple things: someone across the dinner table, an afternoon drive, plans for the weekend.</p>
+      <ul class="missing" data-rv>
+        <li>The symphony, the theater or a favorite band</li>
+        <li>A national park you&rsquo;ve never seen</li>
+        <li>Antiquing through small towns</li>
+        <li>Hosting old friends for dinner</li>
+        <li>A grandchild&rsquo;s wedding, wherever it is</li>
+        <li>Sunday church or the club again</li>
+        <li>A few weeks at the lake house</li>
+        <li>The new restaurant everyone mentions</li>
+        <li>A ballgame on a summer night</li>
+        <li>Places that hold special memories</li>
+      </ul>
+      <p class="lead">You still have the interests, the curiosity and the spirit. Doing those things alone just isn&rsquo;t the same.</p>
+      <p class="missing-close">Hartwell Live-In brings a familiar companion into your life, someone who helps turn &ldquo;I&rsquo;ve always wanted to&rdquo; into &ldquo;Let&rsquo;s go.&rdquo;</p>
+      <p class="intro-fit">Hartwell Live-In is designed for people who don&rsquo;t need someone looking after them every moment, but would enjoy having the right person by their side. You&rsquo;ll need to be able to manage safely on your own for a while when your companion is away.</p>
     </div>
   </section>
 
@@ -464,8 +482,8 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       <p class="label">The private search</p>
       <h2 id="search-h" style="margin-top:14px">We don't pull a name from a list. We search for you.</h2>
       <ol class="steps" data-rv>
-        <li><h3>Private consultation</h3><p>We visit you at home to learn your routines, interests, travel plans and the space your companion will live in. Family is welcome in person or by video.</p></li>
-        <li><h3>Your personalized search</h3><p>We recruit specifically for you, with video and in-person interviews, background checks, driving records and references.</p></li>
+        <li><h3>Private consultation</h3><p>We visit you at home to talk about the life you want to live: what you miss, what you&rsquo;d love to do and the places you still want to see. We also learn your routines and the space your companion will live in. Family is welcome in person or by video.</p></li>
+        <li><h3>Your personalized search</h3><p>We recruit specifically for you, looking for someone who shares your interests and enjoys the things you want to do, with video and in-person interviews, background checks, driving records and references.</p></li>
         <li><h3>Private introductions</h3><p>You meet a short list of finalists, first by video, then at home. Your family can meet them too.</p></li>
         <li><h3>You choose</h3><p>You select your companion, or your two companions for Seven-Day Hartwell, then settle in with a trial period.</p></li>
         <li><h3>Reserve introductions</h3><p>If you like, you can meet and approve reserve companions for vacations and the occasional day off.</p></li>
@@ -644,7 +662,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
         <div class="f"><label for="c-alone">Can safely manage days and nights alone when no companion is there?</label><select id="c-alone" name="alone"><option value="">Choose one</option><option>Yes</option><option>With help from family or other services</option><option>No, someone needs to be there</option><option>Not sure</option></select></div>
         <div class="f"><label for="c-night">Help needed during the night?</label><select id="c-night" name="night"><option value="">Choose one</option><option>Rarely or never</option><option>Sometimes</option><option>Most nights</option><option>Not sure</option></select></div>
         <div class="f"><label for="c-when">When you'd like to begin</label><select id="c-when" name="when"><option>Within a month</option><option>In one to three months</option><option>Just planning ahead</option></select></div>
-        <div class="f full"><label for="c-day">What would a good week look like?</label><textarea id="c-day" name="day" placeholder="Dinners out, a drive to the lake, a trip to Florida in the spring..."></textarea></div>
+        <div class="f full"><label for="c-day">What would you love to do more of?</label><textarea id="c-day" name="day" placeholder="Concerts, a drive to the lake, finally seeing the Grand Canyon, dinner with old friends..."></textarea></div>
         <div class="form-foot">
           <button class="btn" id="c-send" type="submit">Request my consultation</button>
           <small>Your details stay private and are used only to reach you.</small>
@@ -689,7 +707,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       ' Can manage days and nights alone: ' + (val('c-alone') || 'Not answered') + '.' +
       ' Help needed during the night: ' + (val('c-night') || 'Not answered') + '.' +
       ' Would like to begin: ' + val('c-when') + '.' +
-      (val('c-day') ? ' A good week looks like: ' + val('c-day') : '') +
+      (val('c-day') ? ' Would love to do more of: ' + val('c-day') : '') +
       (val('c-quiz') ? ' Fit quiz answers: ' + val('c-quiz') : '');
     window.CCForms.submitLead({ name: val('c-name'), phone: val('c-phone'), email: email, care_for: val('c-for'), kind: 'livein_inquiry', message: msg })
       .then(function () {
