@@ -78,11 +78,13 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .missing li::before{content:"";position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-4.5px;border:1.5px solid var(--brass);transform:rotate(45deg)}
 .missing-close{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.4;margin-top:30px;text-wrap:balance}
 .moments .wrap{padding-block:clamp(40px,5vw,64px) 0}
-.moments-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.moments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:1040px;margin-inline:auto}
 .moments-grid figure{margin:0}
 .moments-grid img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--paper-2)}
-.moments-grid figcaption{font-family:var(--display);font-size:1.02rem;line-height:1.35;margin-top:12px;color:var(--ink)}
-@media (max-width:900px){.moments-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.moments-grid figcaption{font-family:var(--display);font-size:1.15rem;line-height:1.35;margin-top:16px;color:var(--ink);text-align:center}
+.tile img{width:calc(100% - 28px);margin:14px auto 0}
+.frame,.moments-grid img,.tile img{box-sizing:border-box;padding:10px;background:var(--field);border:1px solid var(--brass-soft);outline:1px solid color-mix(in srgb,var(--brass-soft) 55%,transparent);outline-offset:-6px;box-shadow:0 1px 2px rgba(31,38,33,.06),0 10px 28px -14px rgba(31,38,33,.35)}
+@media (max-width:700px){.moments-grid{grid-template-columns:1fr;gap:32px}}
 .intro-fit{margin-top:26px;padding:18px 22px;border-left:2px solid var(--brass-soft);background:var(--paper-2);color:var(--ink-soft)}
 
 /* Lifestyle tiles */
@@ -392,12 +394,8 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       <div class="moments-grid" data-rv>
         <figure><img src="/hartwell/images/life/02-national-park.jpg" alt="An older man seeing a canyon national park for the first time, his companion beside him" width="1000" height="750" loading="lazy"><figcaption>The canyon you&rsquo;ve always wanted to see</figcaption></figure>
         <figure><img src="/hartwell/images/life/03-antiquing.jpg" alt="An older woman holding up a vintage teacup in an antique shop with her companion" width="1000" height="750" loading="lazy"><figcaption>A Saturday of antiquing</figcaption></figure>
-        <figure><img src="/hartwell/images/life/04-dinner-party.jpg" alt="An older woman hosting friends for dinner while her companion brings a dish to the table" width="1000" height="750" loading="lazy"><figcaption>Old friends around your table</figcaption></figure>
-        <figure><img src="/hartwell/images/life/05-wedding.jpg" alt="A grandmother hugging her granddaughter, the bride, while her companion holds her wrap" width="1000" height="750" loading="lazy"><figcaption>Every family celebration</figcaption></figure>
-        <figure><img src="/hartwell/images/life/06-church.jpg" alt="An older woman walking to a white country church with her companion on a Sunday morning" width="1000" height="750" loading="lazy"><figcaption>Sunday mornings again</figcaption></figure>
         <figure><img src="/hartwell/images/life/08-restaurant.jpg" alt="An older woman laughing over dessert at a restaurant with her companion" width="1000" height="750" loading="lazy"><figcaption>The new place in town</figcaption></figure>
-        <figure><img src="/hartwell/images/life/09-ballgame.jpg" alt="An older man cheering at a ballgame with his companion" width="1000" height="750" loading="lazy"><figcaption>A summer night at the ballpark</figcaption></figure>
-        <figure><img src="/hartwell/images/life/10-garden.jpg" alt="An older woman picking tomatoes in her garden with her companion" width="1000" height="750" loading="lazy"><figcaption>Tomatoes from your own garden</figcaption></figure>
+        <figure><img src="/hartwell/images/life/05-wedding.jpg" alt="A grandmother hugging her granddaughter, the bride, while her companion holds her wrap" width="1000" height="750" loading="lazy"><figcaption>Every family celebration</figcaption></figure>
       </div>
     </div>
   </section>
@@ -408,10 +406,10 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       <h2 id="life-h" style="margin-top:14px">At home or wherever life takes you.</h2>
       <p class="lead">From quiet mornings at home to long drives, vacations and time at your second residence, Hartwell Live-In brings familiar companionship to your everyday life.</p>
       <div class="tiles" data-rv>
-        <figure class="tile"><img src="/hartwell/images/life/11-cooking.jpg" alt="An older man cooking a family recipe in his kitchen while his companion chops vegetables and laughs" width="1000" height="750" loading="lazy"><div class="t"><h3>Good company at home</h3><p>Conversation, errands, the calendar and the household, kept running smoothly.</p></div></figure>
+        <figure class="tile"><img src="/hartwell/images/life/04-dinner-party.jpg" alt="An older woman hosting friends for dinner while her companion brings a dish to the table" width="1000" height="750" loading="lazy"><div class="t"><h3>Good company at home</h3><p>Conversation, errands, the calendar and the household, kept running smoothly.</p></div></figure>
         <figure class="tile"><img src="/hartwell/images/life/12-road-trip.jpg" alt="An older woman pointing out the view at a scenic stop in the autumn Ozark hills, her companion beside her" width="1000" height="750" loading="lazy"><div class="t"><h3>Road trips and vacations</h3><p>A confident driver who plans the route, finds the good stops and enjoys the journey.</p></div></figure>
         <figure class="tile"><img src="/hartwell/images/life/01-symphony.jpg" alt="An older woman dressed for the symphony arriving arm in arm with her companion" width="1000" height="750" loading="lazy"><div class="t"><h3>Social outings</h3><p>Dinner out, church, the club, a concert. Someone to share it with.</p></div></figure>
-        <figure class="tile"><img src="/hartwell/images/life/07-lake-dock.jpg" alt="An older man fishing off a lake dock at sunrise while his companion sits nearby with coffee" width="1000" height="750" loading="lazy"><div class="t"><h3>Time at your second home</h3><p>The lake house, the condo in Florida, family across the country. Your companion comes along.</p></div></figure>
+        <figure class="tile"><img src="/hartwell/images/lake-porch.jpg" alt="A lake house porch at sunset with two armchairs and coffee for two" width="1000" height="750" loading="lazy"><div class="t"><h3>Time at your second home</h3><p>The lake house, the condo in Florida, family across the country. Your companion comes along.</p></div></figure>
       </div>
     </div>
   </section>
