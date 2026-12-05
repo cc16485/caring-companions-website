@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Signature Live-In | Caring Companions</title>
 <meta name="description" content="Personally selected live-in companions, three, four or seven days a week, at home or wherever life takes you. Private consultations in Springfield, Branson and Lake of the Ozarks.">
@@ -156,6 +157,100 @@ footer .wrap{padding-block:42px;display:flex;justify-content:space-between;gap:2
 footer .brand{color:var(--on-ever)}
 footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
 
+/* Planner: cost calculator + a week with two companions (12-04) */
+.planner{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;margin-top:44px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:30px 28px;display:grid;gap:18px;align-content:start}
+.panel h3{font-size:1.3rem}
+.panel .sub{color:var(--ink-soft);font-size:1rem}
+.calc-days{display:flex;justify-content:space-between;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.calc-days span.on{color:var(--brass)}
+input[type=range].dial{-webkit-appearance:none;appearance:none;width:100%;height:30px;padding:0;border:0;background:transparent;cursor:pointer}
+input[type=range].dial::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--evergreen) var(--fill,0%),var(--line) var(--fill,0%))}
+input[type=range].dial::-moz-range-track{height:4px;background:var(--line)}
+input[type=range].dial::-moz-range-progress{height:4px;background:var(--evergreen)}
+input[type=range].dial::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--brass);margin-top:-11px;box-shadow:0 2px 8px rgba(24,35,31,.18)}
+input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--brass)}
+.calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-out div{padding:16px 10px 14px;display:grid;gap:2px;text-align:center}
+.calc-out div + div{border-left:1px solid var(--line)}
+.calc-out b{font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,2.6vw,1.6rem);font-variant-numeric:tabular-nums;line-height:1.2}
+.calc-out small{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.calc-name{font-family:var(--display);font-size:1.15rem}
+.ltc{font-size:.98rem;color:var(--ink-soft);border-left:2px solid var(--brass-soft);padding-left:14px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass-soft);text-underline-offset:4px;cursor:pointer;justify-self:start}
+.wk{display:grid;gap:10px;position:relative}
+.wk-days{display:grid;grid-template-columns:72px repeat(7,minmax(0,1fr));gap:4px}
+.wk-days button{font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--ink-soft);background:transparent;border:1px solid transparent;padding:6px 0;cursor:pointer}
+.wk-days button.now{color:var(--ink);border-color:var(--brass-soft)}
+.wk-lane{display:grid;grid-template-columns:72px repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.wk-lane .who{font-size:.8rem;color:var(--ink-soft);font-weight:600;line-height:1.2}
+.wk-bar{height:38px;display:flex;align-items:center;padding:0 12px;font-size:.85rem;font-weight:600;position:relative;overflow:hidden;transition:filter .4s}
+.wk-bar.a{grid-column:2 / span 4;background:var(--evergreen);color:var(--on-ever)}
+.wk-bar.b{grid-column:6 / span 3;background:var(--brass-soft);color:#1E2E28}
+.wk-bar.dim{filter:saturate(.35) opacity(.45)}
+.wk-bar .sm{display:none}
+.wk-cursor{position:absolute;width:2px;background:var(--brass);left:0;top:0;height:0;pointer-events:none;z-index:2;transition:left .8s cubic-bezier(.4,0,.2,1)}
+.wk-cursor::after{content:"";position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--brass)}
+.wk-cap{min-height:3.4em;color:var(--ink-soft);font-size:1rem;transition:opacity .35s}
+.wk-cap strong{color:var(--ink);font-weight:600}
+.wk-ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wk-ctrl small{color:var(--ink-soft);font-size:.9rem}
+
+/* Fit quiz (12-04) */
+.quiz{background:var(--paper-2);border-block:1px solid var(--line)}
+.qz{margin-top:40px;background:var(--paper);color:var(--ink);border:1px solid var(--brass-soft);padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.qz-bar{height:3px;background:var(--line);margin:14px 0 28px}
+.qz-bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.qz-step{transition:opacity .32s ease,transform .32s ease}
+.qz-step.out{opacity:0;transform:translateX(-18px)}
+.qz-step.in{opacity:0;transform:translateX(18px)}
+.qz h3{font-size:clamp(1.35rem,2.6vw,1.75rem);max-width:30ch}
+.qz .hint{color:var(--ink-soft);margin-top:8px;font-size:1rem}
+.qz-opts{display:grid;gap:12px;margin-top:24px}
+.qz-opt{font:inherit;text-align:left;background:var(--field);color:var(--ink);border:1px solid var(--line);padding:16px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .2s,background .2s,transform .15s}
+.qz-opt:hover{border-color:var(--brass)}
+.qz-opt:active{transform:scale(.99)}
+.qz-opt .mk{flex:none;width:20px;height:20px;border:1.5px solid var(--brass-soft);border-radius:50%;display:grid;place-items:center}
+.qz-opt.multi .mk{border-radius:3px}
+.qz-opt[aria-pressed="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass-soft) 18%,var(--field))}
+.qz-opt[aria-pressed="true"] .mk::after{content:"";width:10px;height:10px;background:var(--brass);border-radius:inherit}
+.qz-pair{display:grid;gap:22px;margin-top:24px}
+.qz-pair .q{font-weight:600}
+.qz-pair .qz-opts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.qz-pair .qz-opt{padding:12px 14px;font-size:.98rem}
+.qz-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.qz-nav .btn[disabled]{opacity:.4;cursor:default}
+.qz-res .verdict{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin-top:10px}
+.qz-res .seal{width:54px;height:54px;color:var(--brass)}
+.qz-res p{color:var(--ink-soft);margin-top:14px;max-width:62ch}
+.qz-res ul{margin:16px 0 0;padding-left:1.1em;color:var(--ink-soft);display:grid;gap:6px}
+.qz-res .rate{margin-top:18px;font-family:var(--display);font-size:1.3rem;color:var(--ink)}
+.qz-res .acts{display:flex;gap:18px 26px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.quiz-note{grid-column:1 / -1;border:1px solid var(--brass-soft);padding:12px 16px;font-size:.98rem;color:var(--ink-soft);display:none}
+.quiz-note.on{display:block}
+
+/* Gentle reveal on scroll; off for reduced motion and without scripts */
+@media (prefers-reduced-motion: no-preference){
+  .js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js [data-rv].in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){.qz-step,.qz-bar i,.wk-cursor,.wk-cap{transition:none}}
+@media (max-width: 900px){.planner{grid-template-columns:1fr}}
+@media (max-width: 540px){
+  .qz-pair .qz-opts{grid-template-columns:1fr}
+  .wk-days,.wk-lane{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .wk-days > span:first-child,.wk-lane .who,.wk-bar .lg{display:none}
+  .wk-bar .sm{display:inline}
+  .wk-bar.a{grid-column:1 / span 4}
+  .wk-bar.b{grid-column:5 / span 3}
+  .wk-bar{font-size:.76rem;padding:0 8px}
+  .calc-out b{font-size:1.15rem}
+}
+.hero-quiz{display:none}
+.js .hero-quiz{display:inline-block;margin-top:18px;color:var(--on-ever-soft);font-size:1rem;text-underline-offset:5px;text-decoration-color:var(--brass-soft)}
+.js .hero-quiz:hover{color:var(--on-ever)}
+
 @media (max-width: 900px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plans{grid-template-columns:1fr}
@@ -205,6 +300,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       <h1 id="hero-h">Your independence. Your lifestyle. Your choice.</h1>
       <p class="lead">Personally selected live-in companions who complement the way you live.</p>
       <a class="btn" href="#consult">Arrange a private consultation</a>
+      <a class="hero-quiz" href="#fit">Is live-in right for your family? Take the two-minute quiz</a>
       <p class="values">Discretion · Compatibility · Continuity</p>
     </div>
   </section>
@@ -214,7 +310,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       <p class="label">The life you enjoy</p>
       <h2 id="life-h" style="margin-top:14px">At home or wherever life takes you.</h2>
       <p class="lead">From quiet mornings at home to long drives, vacations and time at your second residence, Signature Live-In brings familiar companionship to your everyday life.</p>
-      <div class="tiles">
+      <div class="tiles" data-rv>
         <figure class="tile"><img src="/signature/images/lake-porch.jpg" alt="A lake house porch at sunset with two armchairs and coffee for two" width="1000" height="750"><div class="t"><h3>Time at your second home</h3><p>The lake house, the condo in Florida, family across the country. Your companion comes along.</p></div></figure>
         <figure class="tile"><img src="/signature/images/ozark-drive.jpg" alt="A dark green car on a winding road through the Ozark hills in autumn" width="1000" height="750"><div class="t"><h3>Road trips and vacations</h3><p>A confident driver who plans the route, finds the good stops and enjoys the journey.</p></div></figure>
         <figure class="tile"><img src="/signature/images/terrace-dinner.jpg" alt="A terrace table for two set for dinner at sunset over a golf course" width="1000" height="750"><div class="t"><h3>Social outings</h3><p>Dinner out, church, the club, a concert. Someone to share it with.</p></div></figure>
@@ -228,7 +324,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       <p class="label">Companionship on your terms</p>
       <h2 id="arr-h" style="margin-top:14px">Three, four or seven days a week.</h2>
       <p class="lead">Having a live-in companion doesn't have to mean someone in your home every day. Perhaps you enjoy a few quiet days to yourself, or your family visits on weekends. Choose the arrangement that fits the way you live.</p>
-      <div class="plans">
+      <div class="plans" data-rv>
         <article class="plan">
           <h3>Three-Day Signature</h3>
           <div class="week" aria-label="Three days in a row"><span class="a">M</span><span class="a">T</span><span class="a">W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
@@ -249,6 +345,36 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
         </article>
       </div>
       <p class="daily"><strong>$550 per live-in day</strong>Your days are set together during the matching process. Schedules are recurring, three days in a row or more.</p>
+      <div class="planner">
+        <div class="panel" data-rv>
+          <p class="label">Plan your week</p>
+          <h3>What your arrangement costs.</h3>
+          <label for="calc-dial" class="calc-days" style="letter-spacing:.14em"><span data-d="3">Three days</span><span data-d="4">Four days</span><span data-d="7">Seven days</span></label>
+          <input type="range" class="dial" id="calc-dial" min="0" max="2" step="1" value="1" aria-valuetext="Four days a week">
+          <p class="calc-name" id="calc-name" aria-live="polite">Four-Day Signature</p>
+          <div class="calc-out">
+            <div><b id="calc-day">$550</b><small>a day</small></div>
+            <div><b id="calc-week">$2,200</b><small>a week</small></div>
+            <div><b id="calc-month">$9,533</b><small>a month, avg.</small></div>
+          </div>
+          <p class="ltc">Have long-term care insurance? You pay us and your policy reimburses you. We send your invoices and care notes to your insurer every week.</p>
+          <button type="button" class="linkbtn" id="calc-use">Ask about this arrangement</button>
+        </div>
+        <div class="panel" data-rv>
+          <p class="label">Seven-Day Signature</p>
+          <h3>One week, two familiar companions.</h3>
+          <div class="wk" id="wk">
+            <div class="wk-days" role="group" aria-label="Choose a day">
+              <span></span><button type="button" data-i="0">MON</button><button type="button" data-i="1">TUE</button><button type="button" data-i="2">WED</button><button type="button" data-i="3">THU</button><button type="button" data-i="4">FRI</button><button type="button" data-i="5">SAT</button><button type="button" data-i="6">SUN</button>
+            </div>
+            <div class="wk-lane"><span class="who">Companion one</span><span class="wk-bar a" id="wk-a"><span class="lg">Four days</span><span class="sm">Companion one</span></span></div>
+            <div class="wk-lane"><span class="who">Companion two</span><span class="wk-bar b" id="wk-b"><span class="lg">Three days</span><span class="sm">Companion two</span></span></div>
+            <span class="wk-cursor" id="wk-cursor" aria-hidden="true"></span>
+          </div>
+          <p class="wk-cap" id="wk-cap" aria-live="polite"><strong>Monday.</strong> Morning coffee, the week's calendar and an afternoon drive.</p>
+          <div class="wk-ctrl"><small>The same two people, every week. You choose both.</small><button type="button" class="linkbtn" id="wk-play" aria-pressed="true">Pause</button></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -256,7 +382,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
     <div class="wrap">
       <p class="label">The private search</p>
       <h2 id="search-h" style="margin-top:14px">We don't pull a name from a list. We search for you.</h2>
-      <ol class="steps">
+      <ol class="steps" data-rv>
         <li><h3>Private consultation</h3><p>We visit you at home to learn your routines, interests, travel plans and the space your companion will live in. Family is welcome in person or by video.</p></li>
         <li><h3>Your personalized search</h3><p>We recruit specifically for you, with video and in-person interviews, background checks, driving records and references.</p></li>
         <li><h3>Private introductions</h3><p>You meet a short list of finalists, first by video, then at home. Your family can meet them too.</p></li>
@@ -272,7 +398,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       <p class="label">Why families choose Signature</p>
       <h2 id="why-h" style="margin-top:14px">The companion, without becoming an employer.</h2>
       <p class="lead">Hiring a live-in companion yourself makes you an employer. With Signature, you get the companion without the paperwork, the risk or the worry about what happens if someone leaves.</p>
-      <div class="cmp-wrap">
+      <div class="cmp-wrap" data-rv>
         <table class="cmp">
           <thead><tr><th scope="col"></th><th scope="col">Hiring on your own</th><th scope="col">Signature Live-In</th></tr></thead>
           <tbody>
@@ -305,6 +431,19 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
         <h2>Designed for independent living.</h2>
         <p>Signature Live-In is for people who enjoy their independence and would like the companionship, convenience and reassurance of someone familiar in their home.</p>
         <p>Finding the right person takes time, so you'll need to be able to manage safely without a live-in companion for a while, on your own or with your own arrangements. Signature Live-In is not a substitute for medically necessary, uninterrupted care or supervision.</p>
+      </div>
+    </div>
+  </section>
+
+    <section class="quiz" id="fit" aria-labelledby="fit-h" hidden>
+    <div class="wrap narrow">
+      <p class="label">Two minutes, seven questions</p>
+      <h2 id="fit-h" style="margin-top:14px">Is live-in right for your family?</h2>
+      <p class="lead">A few honest questions about everyday life at home. Your answers stay on this page unless you choose to send them with a consultation request.</p>
+      <div class="qz" id="qz" data-rv>
+        <div class="qz-top"><span id="qz-count">Question 1 of 7</span><button type="button" class="linkbtn" id="qz-back" hidden>Back</button></div>
+        <div class="qz-bar" aria-hidden="true"><i id="qz-bar"></i></div>
+        <div class="qz-step" id="qz-step" tabindex="-1"></div>
       </div>
     </div>
   </section>
@@ -354,6 +493,7 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
         <p class="phone">(417) 234-8494</p>
       </div>
       <form id="consult-form" novalidate>
+        <p class="quiz-note" id="quiz-note" aria-live="polite"></p><input type="hidden" id="c-quiz" name="quiz">
         <div class="f"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required></div>
         <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
@@ -406,7 +546,8 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       ' Comfortable spending some time on their own: ' + val('c-alone') + '.' +
       ' Help needed during the night: ' + val('c-night') + '.' +
       ' Would like to begin: ' + val('c-when') + '.' +
-      (val('c-day') ? ' A good week looks like: ' + val('c-day') : '');
+      (val('c-day') ? ' A good week looks like: ' + val('c-day') : '') +
+      (val('c-quiz') ? ' Fit quiz answers: ' + val('c-quiz') : '');
     window.CCForms.submitLead({ name: val('c-name'), phone: val('c-phone'), email: email, care_for: val('c-for'), kind: 'livein_inquiry', message: msg })
       .then(function () {
         var first = val('c-name').split(' ')[0].replace(/[<>&"]/g, '');
@@ -415,6 +556,222 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
       })
       .catch(function () { fail('Sorry, this did not go through. Please call us at <a href="tel:14172348494">(417) 234-8494</a>, or try again.'); });
   });
+})();
+</script>
+<script>
+/* Signature page interactive pieces (Samantha 12-04: "more interactive", "a quiz to see if live-in is right").
+   Fit quiz, cost dial, a week with two companions, gentle reveal on scroll.
+   Nothing here is sent or stored. Quiz answers only reach the office if the family sends the consultation form. */
+(function () {
+  'use strict';
+  var RATE = 550;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function setSelect(id, text) { var el = $(id); if (!el) return; for (var i = 0; i < el.options.length; i++) if (el.options[i].text === text) { el.selectedIndex = i; return; } }
+  function toForm(focusId) {
+    var c = $('consult'); if (!c) return;
+    c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { var f = $(focusId || 'c-name'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 650);
+  }
+
+  /* Reveal on scroll */
+  var rv = document.querySelectorAll('[data-rv]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  /* Cost dial: the page's three arrangements, $550 a live-in day */
+  var PLANS = [{ d: 3, name: 'Three-Day Signature' }, { d: 4, name: 'Four-Day Signature' }, { d: 7, name: 'Seven-Day Signature' }];
+  var dial = $('calc-dial'), shown = { week: 2200, month: 2200 * 52 / 12 };
+  function roll(el, from, to) {
+    if (reduce) { el.textContent = money(to); return; }
+    var t0 = performance.now(), dur = 450;
+    (function step(t) { var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3); el.textContent = money(from + (to - from) * k); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function calc() {
+    if (!dial) return;
+    var p = PLANS[+dial.value], week = p.d * RATE, month = week * 52 / 12;
+    dial.style.setProperty('--fill', (+dial.value * 50) + '%');
+    dial.setAttribute('aria-valuetext', p.name.replace('-Day Signature', ' days a week'));
+    $('calc-name').textContent = p.name + (p.d === 7 ? ', two companions' : '');
+    roll($('calc-week'), shown.week, week); roll($('calc-month'), shown.month, month);
+    shown.week = week; shown.month = month;
+    document.querySelectorAll('.calc-days span').forEach(function (s) { s.classList.toggle('on', +s.getAttribute('data-d') === p.d); });
+  }
+  if (dial) {
+    dial.addEventListener('input', calc);
+    document.querySelectorAll('.calc-days span').forEach(function (s, i) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { dial.value = i; calc(); }); });
+    $('calc-use').addEventListener('click', function () { setSelect('c-arr', PLANS[+dial.value].name); toForm('c-name'); });
+    calc();
+  }
+
+  /* A week with two companions */
+  var DAYS = [
+    ['Monday.', 'Morning coffee, the week\'s calendar and an afternoon drive.'],
+    ['Tuesday.', 'Errands in town, then lunch at the club.'],
+    ['Wednesday.', 'A quiet day at home and dinner together.'],
+    ['Thursday.', 'The doctor\'s visit, groceries and an evening concert.'],
+    ['Friday.', 'A warm handoff. Your second companion arrives, already up to date on the week.'],
+    ['Saturday.', 'Family comes for lunch. Your companion keeps the day easy.'],
+    ['Sunday.', 'Church, a long lunch and next week planned.']
+  ];
+  var wk = $('wk'), cur = $('wk-cursor'), cap = $('wk-cap'), play = $('wk-play'), day = 0, timer = null, playing = !reduce;
+  function place() {
+    if (!wk) return;
+    var b = wk.querySelectorAll('.wk-days button')[day], lanes = wk.querySelectorAll('.wk-lane');
+    var box = wk.getBoundingClientRect(), bb = b.getBoundingClientRect(), last = lanes[lanes.length - 1].getBoundingClientRect();
+    cur.style.left = (bb.left - box.left + bb.width / 2 - 1) + 'px';
+    cur.style.top = (bb.bottom - box.top + 2) + 'px';
+    cur.style.height = (last.bottom - bb.bottom - 2) + 'px';
+  }
+  function show(i) {
+    day = (i + 7) % 7;
+    wk.querySelectorAll('.wk-days button').forEach(function (b, j) { b.classList.toggle('now', j === day); b.setAttribute('aria-pressed', j === day ? 'true' : 'false'); });
+    $('wk-a').classList.toggle('dim', day > 3); $('wk-b').classList.toggle('dim', day < 4);
+    cap.style.opacity = 0;
+    setTimeout(function () { cap.innerHTML = '<strong>' + DAYS[day][0] + '</strong> ' + DAYS[day][1]; cap.style.opacity = 1; }, reduce ? 0 : 200);
+    place();
+  }
+  function tick() { clearTimeout(timer); if (playing) timer = setTimeout(function () { show(day + 1); tick(); }, 2600); }
+  function setPlay(on) { playing = on; play.textContent = on ? 'Pause' : 'Play the week'; play.setAttribute('aria-pressed', on ? 'true' : 'false'); tick(); }
+  if (wk) {
+    wk.querySelectorAll('.wk-days button').forEach(function (b) { b.addEventListener('click', function () { setPlay(false); show(+b.getAttribute('data-i')); }); });
+    play.addEventListener('click', function () { setPlay(!playing); });
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    show(0); setPlay(playing);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) clearTimeout(timer); else tick(); }); }).observe(wk);
+  }
+
+  /* Fit quiz */
+  var Q = [
+    { k: 'who', q: 'Who would the companion be for?', o: ['Myself', 'My parent', 'A client of mine', 'Someone else'] },
+    { k: 'days', q: 'How do the days usually go?', hint: 'Think of an ordinary Tuesday.', o: ['Independent, with plans and routines', 'Comfortable alone for part of the day', 'Needs someone close by all day'] },
+    { k: 'night', q: 'What about nights?', o: ['Sleeps through, or up briefly on their own', 'Sometimes needs a hand at night', 'Needs hands-on help most nights'] },
+    { k: 'move', q: 'Getting around the house?', hint: 'A cane or walker is perfectly fine.', o: ['Walks on their own', 'Likes a steadying arm now and then', 'Needs two people or a lift to move'] },
+    { k: 'home', q: 'Your companion lives with you, so the home needs two things.', pair: [
+      { k: 'room', q: 'A private bedroom for the companion', o: ['Yes', 'We could set one up', 'Not right now'] },
+      { k: 'net', q: 'Internet for the companion to use', o: ['Yes', 'We can add it', 'No'] }] },
+    { k: 'life', q: 'What would you love help with?', hint: 'Choose any that apply.', multi: true, o: ['Driving and errands', 'Travel and time at a second home', 'Meals and the household', 'Outings and social life', 'Good company at home'] },
+    { k: 'when', q: 'When would you like to begin?', o: ['Within a month', 'In one to three months', 'Just planning ahead'] }
+  ];
+  var qs = $('fit'), step = $('qz-step'), back = $('qz-back'), bar = $('qz-bar'), count = $('qz-count');
+  if (!qs) return;
+  qs.hidden = false;
+  var at = 0, ans = {}, busy = false;
+  function opt(text, sel, multi) {
+    return '<button type="button" class="qz-opt' + (multi ? ' multi' : '') + '" aria-pressed="' + (sel ? 'true' : 'false') + '" data-v="' + esc(text) + '"><span class="mk" aria-hidden="true"></span><span>' + esc(text) + '</span></button>';
+  }
+  function swap(html, after) {
+    if (reduce) { step.innerHTML = html; after(); return; }
+    step.classList.add('out');
+    setTimeout(function () {
+      step.innerHTML = html; step.classList.remove('out'); step.classList.add('in');
+      after(); void step.offsetWidth; step.classList.remove('in');
+    }, 240);
+  }
+  function render() {
+    var q = Q[at], html = '<h3>' + esc(q.q) + '</h3>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '');
+    count.textContent = 'Question ' + (at + 1) + ' of ' + Q.length;
+    bar.style.width = (at / Q.length * 100) + '%';
+    back.hidden = at === 0;
+    if (q.pair) {
+      html += '<div class="qz-pair">' + q.pair.map(function (p) {
+        return '<div role="group" aria-label="' + esc(p.q) + '" data-k="' + p.k + '"><p class="q">' + esc(p.q) + '</p><div class="qz-opts">' + p.o.map(function (o) { return opt(o, ans[p.k] === o); }).join('') + '</div></div>';
+      }).join('') + '</div>';
+      html += '<div class="qz-nav"><span></span><button type="button" class="btn" id="qz-next"' + (ans.room && ans.net ? '' : ' disabled') + '>Continue</button></div>';
+    } else if (q.multi) {
+      var cur = ans[q.k] || [];
+      html += '<div class="qz-opts" role="group" aria-label="' + esc(q.q) + '">' + q.o.map(function (o) { return opt(o, cur.indexOf(o) >= 0, true); }).join('') + '</div>';
+      html += '<div class="qz-nav"><span></span><button type="button" class="btn" id="qz-next">' + (cur.length ? 'Continue' : 'Skip') + '</button></div>';
+    } else {
+      html += '<div class="qz-opts" role="group" aria-label="' + esc(q.q) + '">' + q.o.map(function (o) { return opt(o, ans[q.k] === o); }).join('') + '</div>';
+    }
+    swap(html, function () { busy = false; step.focus({ preventScroll: true }); });
+  }
+  function next() { if (at < Q.length - 1) { at++; render(); } else result(); }
+  step.addEventListener('click', function (e) {
+    var b = e.target.closest('.qz-opt'), q = Q[at];
+    if (e.target.id === 'qz-next') return next();
+    if (!b) return;
+    var v = b.getAttribute('data-v');
+    if (q.pair) {
+      var g = b.closest('[data-k]'), k = g.getAttribute('data-k'); ans[k] = v;
+      g.querySelectorAll('.qz-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var nb = $('qz-next'); if (nb) nb.disabled = !(ans.room && ans.net);
+    } else if (q.multi) {
+      var list = ans[q.k] || (ans[q.k] = []), i = list.indexOf(v);
+      if (i >= 0) list.splice(i, 1); else list.push(v);
+      b.setAttribute('aria-pressed', i >= 0 ? 'false' : 'true');
+      $('qz-next').textContent = list.length ? 'Continue' : 'Skip';
+    } else {
+      if (busy) return; busy = true;
+      ans[q.k] = v;
+      step.querySelectorAll('.qz-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      setTimeout(next, reduce ? 0 : 260);
+    }
+  });
+  back.addEventListener('click', function () { if (step.getAttribute('data-res')) { step.removeAttribute('data-res'); at = Q.length - 1; } else if (at > 0) at--; render(); });
+
+  function verdict() {
+    var why = [];
+    if (ans.night === Q[2].o[2]) why.push('Help most nights means someone awake and ready through the night. A live-in companion sleeps at night, so round-the-clock care in shifts keeps everyone safer.');
+    if (ans.move === Q[3].o[2]) why.push('Moving with two people or a lift needs trained caregivers on every shift, which round-the-clock hourly care is built for.');
+    if (why.length) return { kind: 'hourly', why: why };
+    if (ans.night === Q[2].o[1]) why.push('Live-in companions sleep through the night, and a hand now and then is fine. We will talk through how often it happens so the arrangement stays right for everyone.');
+    if (ans.days === Q[1].o[2]) why.push('Signature works best for people who enjoy some time on their own. If someone needs to be close by every hour, we will help you find the right mix.');
+    if (ans.room === 'Not right now') why.push('Your companion needs a private bedroom while they stay. We can talk through what would work in your home.');
+    if (ans.net === 'No') why.push('Your companion needs internet to use while they stay, for check-ins with our office and their own time off duty.');
+    if (why.length) return { kind: 'talk', why: why };
+    return { kind: 'fit', why: [] };
+  }
+  function summary(v) {
+    var s = 'For: ' + ans.who + '. Days: ' + ans.days + '. Nights: ' + ans.night + '. Getting around: ' + ans.move +
+      '. Private bedroom: ' + ans.room + '. Internet: ' + ans.net + '.';
+    if (ans.life && ans.life.length) s += ' Would love help with: ' + ans.life.join(', ').toLowerCase() + '.';
+    s += ' Begin: ' + ans.when + '. Quiz result: ' + ({ fit: 'strong fit', talk: 'talk it through', hourly: 'hourly care may fit better' })[v.kind] + '.';
+    return s;
+  }
+  function send(v) {
+    setSelect('c-for', ans.who);
+    setSelect('c-alone', ({ 'Independent, with plans and routines': 'Yes', 'Comfortable alone for part of the day': 'Mostly', 'Needs someone close by all day': 'Not really' })[ans.days]);
+    setSelect('c-night', ({ 'Sleeps through, or up briefly on their own': 'Rarely or never', 'Sometimes needs a hand at night': 'Sometimes', 'Needs hands-on help most nights': 'Most nights' })[ans.night]);
+    setSelect('c-when', ans.when);
+    var day = $('c-day'); if (day && !day.value.trim() && ans.life && ans.life.length) day.value = 'Help with ' + ans.life.join(', ').toLowerCase() + '.';
+    var h = $('c-quiz'); if (h) h.value = summary(v);
+    var n = $('quiz-note'); if (n) { n.textContent = 'Your answers from "Is live-in right for your family?" are filled in and will be sent with this request.'; n.classList.add('on'); }
+    toForm('c-name');
+  }
+  function result() {
+    var v = verdict(), html;
+    bar.style.width = '100%'; count.textContent = 'All seven answered'; back.hidden = false;
+    step.setAttribute('data-res', '1');
+    var list = v.why.length ? '<ul>' + v.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '';
+    if (v.kind === 'fit') {
+      html = '<div class="qz-res"><svg class="seal" aria-hidden="true"><use href="#crest"/></svg><p class="label" style="margin-top:14px">Your result</p><p class="verdict">Signature Live-In looks like a strong fit.</p>' +
+        '<p>You enjoy your independence, your home is ready for a companion, and you would like someone familiar to share the days. That is exactly who Signature is for.</p>' +
+        '<p class="rate">$550 per live-in day. Three, four or seven days a week.</p>' +
+        '<div class="acts"><button type="button" class="btn" id="qz-send">Send my answers and arrange a consultation</button><button type="button" class="linkbtn" id="qz-again">Start over</button></div></div>';
+    } else if (v.kind === 'talk') {
+      html = '<div class="qz-res"><svg class="seal" aria-hidden="true"><use href="#crest"/></svg><p class="label" style="margin-top:14px">Your result</p><p class="verdict">Let\'s talk it through.</p>' +
+        '<p>Much of what you described fits Signature well. A few things are worth a conversation first, so the arrangement feels right from the first day.</p>' + list +
+        '<div class="acts"><button type="button" class="btn" id="qz-send">Send my answers and talk with us</button><button type="button" class="linkbtn" id="qz-again">Start over</button></div></div>';
+    } else {
+      html = '<div class="qz-res"><svg class="seal" aria-hidden="true"><use href="#crest"/></svg><p class="label" style="margin-top:14px">Your result</p><p class="verdict">Hourly care may fit better.</p>' +
+        '<p>Thank you for being honest about the hard parts. From what you shared, care in shifts would keep your loved one safer than a live-in companion right now.</p>' + list +
+        '<p>Caring Companions provides <a href="https://mo-care.com/services/24-hour-care">round-the-clock care</a> and <a href="https://mo-care.com/services/hourly-care">hourly care</a>, with the same office and the same people who would answer for Signature.</p>' +
+        '<div class="acts"><button type="button" class="btn" id="qz-send">Send my answers and talk with us</button><button type="button" class="linkbtn" id="qz-again">Start over</button></div></div>';
+    }
+    swap(html, function () {
+      $('qz-send').addEventListener('click', function () { send(v); });
+      $('qz-again').addEventListener('click', function () { ans = {}; at = 0; step.removeAttribute('data-res'); render(); });
+      step.focus({ preventScroll: true });
+    });
+  }
+  render();
 })();
 </script>
 <script src="/assets/site-events.js"></script>
