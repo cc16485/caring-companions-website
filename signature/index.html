@@ -98,6 +98,18 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .steps li::before{content:counter(s, upper-roman);font-family:var(--display);font-size:1.7rem;color:var(--brass);line-height:1}
 .steps p{color:var(--ink-soft)}
 
+/* Agency vs private comparison */
+.why{background:var(--paper-2);border-block:1px solid var(--line)}
+.cmp-wrap{overflow-x:auto;margin-top:36px}
+.cmp{width:100%;border-collapse:collapse;min-width:560px;font-size:1.02rem}
+.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--display);font-weight:400;font-size:1.1rem;border-bottom:1px solid var(--brass-soft)}
+.cmp thead th:last-child,.cmp td:last-child{background:color-mix(in srgb, var(--brass-soft) 16%, transparent)}
+.cmp tbody th{font-weight:600;width:30%}
+.cmp td{color:var(--ink-soft)}
+.cmp td:last-child{color:var(--ink)}
+.why .note{margin-top:22px;color:var(--ink-soft);font-style:italic;font-family:var(--display);max-width:60ch}
+
 /* Two-up letter sections */
 .pair .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .pair .col{display:grid;gap:18px;align-content:start}
@@ -252,6 +264,31 @@ footer .brand svg{color:var(--brass-soft);width:36px;height:36px}
         <li><h3>Reserve introductions</h3><p>If you like, you can meet and approve reserve companions for vacations and the occasional day off.</p></li>
         <li><h3>An ongoing relationship</h3><p>We employ, support and check in with your companions, and we handle any future search.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <p class="label">Why families choose Signature</p>
+      <h2 id="why-h" style="margin-top:14px">The companion, without becoming an employer.</h2>
+      <p class="lead">Hiring a live-in companion yourself makes you an employer. With Signature, you get the companion without the paperwork, the risk or the worry about what happens if someone leaves.</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th scope="col"></th><th scope="col">Hiring on your own</th><th scope="col">Signature Live-In</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Finding the right person</th><td>You post, screen and interview</td><td>We search, interview and introduce finalists</td></tr>
+            <tr><th scope="row">Background, driving and reference checks</th><td>You arrange them</td><td>Done before you meet anyone</td></tr>
+            <tr><th scope="row">Payroll, taxes and labor rules</th><td>Yours as the employer</td><td>Ours. We're the employer</td></tr>
+            <tr><th scope="row">If your companion is hurt in your home</th><td>It can fall on you and your homeowner's insurance</td><td>Covered by our workers' compensation</td></tr>
+            <tr><th scope="row">If something goes wrong</th><td>Your responsibility</td><td>Backed by our liability insurance</td></tr>
+            <tr><th scope="row">Sick days and vacations</th><td>You find someone</td><td>Approved reserve companions, when available</td></tr>
+            <tr><th scope="row">If your companion moves on</th><td>You start over alone</td><td>A new personalized search, included</td></tr>
+            <tr><th scope="row">Long-term care insurance</th><td>Many policies won't pay a private hire</td><td>We bill it and handle the paperwork</td></tr>
+            <tr><th scope="row">Support along the way</th><td>None</td><td>A coordinator who knows you both</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Hiring privately can cost less per day. Signature is for families who would rather spend their time together than managing an employee.</p>
     </div>
   </section>
 
