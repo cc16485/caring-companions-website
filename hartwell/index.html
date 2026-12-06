@@ -635,8 +635,9 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
           <li>Prefer to choose who spends time in your home</li>
           <li>Want someone who shares your interests and the way you live</li>
           <li>Can manage safely when your companion is away or a new match is being arranged</li>
+          <li>Get around on your own, or with a cane, walker, wheelchair or a little help</li>
         </ul>
-        <p>Hartwell Live-In is not a substitute for continuous supervision, medically necessary care or round-the-clock hands-on help.</p>
+        <p>Hartwell Live-In is not a substitute for continuous supervision, medically necessary care, round-the-clock hands-on help, or moving with two people or a lift.</p>
         <p><a class="fit-link" href="#fit">Not sure? Take the two-minute questionnaire</a></p>
       </div>
     </div>
@@ -908,8 +909,9 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
     { k: 'who', q: 'Who would the companion be for?', o: ['Myself', 'My parent', 'A client of mine', 'Someone else'] },
     { k: 'days', q: 'On days with no companion there, how do things go?', hint: 'Think of ordinary days and nights at home, including meals, medicines and sleep.', o: ['Manages safely on their own', 'Manages with help from family or other services', 'Needs someone there at all times'] },
     { k: 'gap', q: 'If a companion couldn\'t come for a few weeks while we searched for the right person, what would happen?', o: ['They would manage on their own', 'Family, friends or other help would step in', 'There would be no safe plan'] },
-    { k: 'night', q: 'What about nights?', o: ['Sleeps through, or up briefly on their own', 'Sometimes needs a hand at night', 'Needs hands-on help most nights'] },
-    { k: 'move', q: 'Getting around the house?', hint: 'A cane or walker is perfectly fine.', o: ['Walks on their own', 'Likes a steadying arm now and then', 'Needs two people or a lift to move'] },
+    { k: 'night', q: 'What about nights?', o: ['Sleeps through, or gets up to the bathroom on their own', 'Sometimes needs a hand at night', 'Needs hands-on help most nights'] },
+    { k: 'move', q: 'Getting around?', hint: 'A cane, walker or wheelchair is perfectly fine.', o: ['Gets around on their own', 'Likes a steadying arm or a little help standing up', 'Needs two people or a lift to move'] },
+    { k: 'falls', q: 'Any falls in the past year?', hint: 'An occasional stumble is common.', o: ['None, or one', 'A few, without serious injury', 'Several, or a fall with an injury'] },
     { k: 'home', q: 'Your companion lives with you, so the home needs two things.', pair: [
       { k: 'room', q: 'A private bedroom for the companion', o: ['Yes', 'We could set one up', 'Not right now'] },
       { k: 'net', q: 'Internet for the companion to use', o: ['Yes', 'We can add it', 'No'] }] },
@@ -979,16 +981,18 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
     if (ans.days === Q[1].o[2]) why.push('Someone who needs a person there at all times is safest with round-the-clock care in shifts, which never leaves a gap.');
     if (ans.night === Q[3].o[2]) why.push('Help most nights means someone awake and ready through the night. A live-in companion sleeps at night, so round-the-clock care in shifts keeps everyone safer.');
     if (ans.move === Q[4].o[2]) why.push('Moving with two people or a lift needs trained caregivers on every shift, which round-the-clock hourly care is built for.');
+    if (ans.falls === Q[5].o[2]) why.push('Frequent falls are safest with round-the-clock care in shifts. Our companions never lift anyone after a fall, so a fall always means calling for help.');
     if (why.length) return { kind: 'hourly', why: why };
     if (ans.gap === Q[2].o[2]) why.push('A new search can take several weeks, and coverage is not guaranteed in the meantime. We can help you think through a plan for those times.');
     if (ans.night === Q[3].o[1]) why.push('Live-in companions sleep through the night, and a hand now and then is fine. We will talk through how often it happens so the arrangement stays right for everyone.');
+    if (ans.falls === Q[5].o[1]) why.push('We will talk through any recent falls at your consultation, to make sure live-in is the safest fit.');
     if (ans.room === 'Not right now') why.push('Your companion needs a private bedroom while they stay. We can talk through what would work in your home.');
     if (ans.net === 'No') why.push('Your companion needs internet to use while they stay, for check-ins with our office and their own time off duty.');
     if (why.length) return { kind: 'talk', why: why };
     return { kind: 'fit', why: [] };
   }
   function summary(v) {
-    var s = 'For: ' + ans.who + '. Without a companion: ' + ans.days + '. Plan for a gap of a few weeks: ' + ans.gap + '. Nights: ' + ans.night + '. Getting around: ' + ans.move +
+    var s = 'For: ' + ans.who + '. Without a companion: ' + ans.days + '. Plan for a gap of a few weeks: ' + ans.gap + '. Nights: ' + ans.night + '. Getting around: ' + ans.move + '. Falls in the past year: ' + ans.falls +
       '. Private bedroom: ' + ans.room + '. Internet: ' + ans.net + '.';
     if (ans.life && ans.life.length) s += ' Would love help with: ' + ans.life.join(', ').toLowerCase() + '.';
     s += ' Begin: ' + ans.when + '. Quiz result: ' + ({ fit: 'strong fit', talk: 'talk it through', hourly: 'hourly care may fit better' })[v.kind] + '.';
@@ -997,7 +1001,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
   function send(v) {
     setSelect('c-for', ans.who);
     setSelect('c-alone', ({ 'Manages safely on their own': 'Yes', 'Manages with help from family or other services': 'With help from family or other services', 'Needs someone there at all times': 'No, someone needs to be there' })[ans.days]);
-    setSelect('c-night', ({ 'Sleeps through, or up briefly on their own': 'Rarely or never', 'Sometimes needs a hand at night': 'Sometimes', 'Needs hands-on help most nights': 'Most nights' })[ans.night]);
+    setSelect('c-night', ({ 'Sleeps through, or gets up to the bathroom on their own': 'Rarely or never', 'Sometimes needs a hand at night': 'Sometimes', 'Needs hands-on help most nights': 'Most nights' })[ans.night]);
     setSelect('c-when', ans.when);
     var day = $('c-day'); if (day && !day.value.trim() && ans.life && ans.life.length) day.value = 'Help with ' + ans.life.join(', ').toLowerCase() + '.';
     var h = $('c-quiz'); if (h) h.value = summary(v);
