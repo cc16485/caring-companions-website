@@ -173,6 +173,19 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .fit-link{font-weight:600;text-underline-offset:4px;text-decoration-color:var(--brass)}
 
 /* Fees */
+.assets-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:40px}
+.assets-cols h3{font-size:1.3rem;margin-bottom:18px}
+ol.sg{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:sg}
+ol.sg li{counter-increment:sg;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line);color:var(--ink-soft)}
+ol.sg li::before{content:counter(sg,upper-roman);font-family:var(--display);color:var(--brass);font-size:1.15rem;grid-row:span 2}
+ol.sg li b{color:var(--ink);font-weight:600}
+.never{background:var(--evergreen);color:var(--on-ever);padding:30px 30px 26px;align-self:start}
+.never h3{color:var(--on-ever)}
+.never ul{list-style:none;padding:0;margin:0;display:grid}
+.never li{position:relative;padding:11px 0 11px 28px;border-top:1px solid rgba(201,180,138,.3);color:var(--on-ever-soft);font-size:1.02rem}
+.never li::before{content:"";position:absolute;left:4px;top:21px;width:11px;height:1.5px;background:var(--brass-soft)}
+.assets-note{margin-top:34px;font-family:var(--display);font-size:1.15rem;line-height:1.5;max-width:62ch;color:var(--ink)}
+@media (max-width:820px){.assets-cols{grid-template-columns:1fr;gap:36px}}
 .fees{background:var(--evergreen);color:var(--on-ever)}
 .fees .label{color:var(--brass-soft)}
 .fees .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
@@ -565,6 +578,41 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
         </table>
       </div>
       <p class="note">Hiring privately can cost less per day. Hartwell is for people who would rather spend their time enjoying life than managing an employee.</p>
+    </div>
+  </section>
+
+  <section class="assets" aria-labelledby="assets-h">
+    <div class="wrap">
+      <p class="label">Safeguarding your assets</p>
+      <h2 id="assets-h" style="margin-top:14px">Trust, supported by safeguards.</h2>
+      <p class="lead">Inviting a companion into your home and daily life takes a great deal of trust. We believe that trust should be supported by clear safeguards, transparency and accountability.</p>
+      <p class="lead">Your companion may help with groceries, errands, dining reservations and travel arrangements. To protect your financial interests, every Hartwell arrangement includes these safeguards from the first day.</p>
+      <div class="assets-cols" data-rv>
+        <div>
+          <h3>Five safeguards</h3>
+          <ol class="sg">
+            <li><b>A designated financial contact.</b> You name a trusted person, such as an adult child, close friend, financial advisor or personal representative.</li>
+            <li><b>Independent oversight.</b> Your designated contact agrees in writing to review the card or account used for companion-assisted purchases. They don&rsquo;t need access to the rest of your finances.</li>
+            <li><b>A dedicated spending card.</b> We recommend a separate card with a set limit, used only for companion-assisted purchases.</li>
+            <li><b>Receipts, every day.</b> Your companion photographs every receipt, notes what it was for and reconciles spending daily.</li>
+            <li><b>Spending guidelines in writing.</b> You set the limits and name the purchases that need your approval first.</li>
+          </ol>
+        </div>
+        <div class="never">
+          <h3>Your companion will never</h3>
+          <ul>
+            <li>Access your investment, retirement or savings accounts</li>
+            <li>Know or use your banking passwords or PINs</li>
+            <li>Withdraw cash or write checks for you</li>
+            <li>Borrow money or accept gifts of value</li>
+            <li>Be added to your accounts, property, will, trust or beneficiaries</li>
+            <li>Accept power of attorney or act as your financial representative</li>
+            <li>Use your funds for personal purchases</li>
+            <li>Buy anything outside your written spending guidelines</li>
+          </ul>
+        </div>
+      </div>
+      <p class="assets-note">Everything is in place before your arrangement begins. These safeguards protect your independence and your privacy, and give everyone involved an added layer of confidence.</p>
     </div>
   </section>
 
