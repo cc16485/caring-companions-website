@@ -99,6 +99,19 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 /* Arrangements */
 .arr{background:var(--paper-2);border-block:1px solid var(--line)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.day{margin:34px 0 0;display:grid;gap:14px}
+.day figcaption{color:var(--ink-soft);max-width:64ch}
+.day figcaption b{color:var(--ink);font-weight:600}
+.day-bar{display:flex;gap:4px;min-width:0}
+.day-bar .seg{min-width:0;padding:14px 14px 16px;display:grid;gap:4px;align-content:start;border-top:3px solid var(--brass)}
+.day-bar .seg b{font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--ink)}
+.day-bar .seg span{font-size:.92rem;color:var(--ink-soft);line-height:1.45}
+.day-bar .on{background:var(--paper)}
+.day-bar .brk{background:var(--paper);border-top-color:var(--brass-soft)}
+.day-bar .sleep{background:var(--evergreen);border-top-color:var(--brass-soft)}
+.day-bar .sleep b{color:var(--on-ever)}
+.day-bar .sleep span{color:var(--on-ever-soft)}
+@media (max-width:700px){.day-bar{flex-direction:column}.day-bar .seg{flex:none!important}}
 .plan{background:var(--paper);border:1px solid var(--line);padding:30px 26px;display:grid;gap:16px;align-content:start}
 .plan.wide{border-color:var(--brass-soft)}
 .plan p{color:var(--ink-soft);font-size:1.02rem}
@@ -388,6 +401,7 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       <h2 id="intro-h" style="margin-top:14px">What have you been missing?</h2>
       <p class="lead">Perhaps there&rsquo;s a place you&rsquo;ve always wanted to see. A restaurant you keep meaning to try. A concert, a family wedding across the country, or friends you haven&rsquo;t seen in far too long.</p>
       <p class="lead">Maybe it&rsquo;s the simple things: someone across the dinner table, an afternoon drive, plans for the weekend.</p>
+      <p class="lead">Or maybe it&rsquo;s simply having someone there. A familiar voice in the house in the evening, someone to say good morning to, and the peace of knowing that if you need someone in the night, they&rsquo;re just down the hall.</p>
       <ul class="missing" data-rv>
         <li>The symphony, the theater or a favorite band</li>
         <li>A national park you&rsquo;ve never seen</li>
@@ -459,6 +473,14 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
       <p class="label">Companionship on your terms</p>
       <h2 id="arr-h" style="margin-top:14px">Three, four or seven days a week.</h2>
       <p class="lead">Having a live-in companion doesn't have to mean someone in your home every day. Perhaps you enjoy a few quiet days to yourself, or your family visits on weekends. Choose the arrangement that fits the way you live.</p>
+      <figure class="day" aria-labelledby="day-cap">
+        <figcaption id="day-cap"><b>Each live-in day</b> runs 24 hours, from 7:00 PM to 7:00 PM, and your companion is there through the night.</figcaption>
+        <div class="day-bar">
+          <div class="seg on" style="flex:12"><b>12 hours together</b><span>Days and evenings: company, errands, meals and help</span></div>
+          <div class="seg brk" style="flex:4"><b>4-hour break</b><span>During the day. Your companion may step out</span></div>
+          <div class="seg sleep" style="flex:8"><b>8 hours of sleep</b><span>At home, just down the hall if you need them</span></div>
+        </div>
+      </figure>
       <div class="plans" data-rv>
         <article class="plan">
           <h3>Three-Day Hartwell</h3>
