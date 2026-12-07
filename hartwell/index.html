@@ -136,6 +136,12 @@ section .wrap{padding-block:clamp(60px, 8.5vw, 100px)}
 .who-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
 .who-photo figcaption{margin-top:12px;font-size:.95rem;color:var(--ink-soft)}
 .who-photo figcaption b{display:block;color:var(--ink);font-weight:600}
+.who-coord{margin:32px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.who-coord img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.who-coord figcaption{margin:12px 0 0;font-size:.95rem;color:var(--ink-soft)}
+.who-coord p{margin:4px 0 0;font-size:.95rem;color:var(--ink-soft)}
+.who-coord figcaption b{display:block;color:var(--ink);font-weight:600}
+.who-coord .k{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
 .who-quote{font-family:var(--display);font-size:clamp(1.15rem,2.2vw,1.35rem);line-height:1.55;margin:22px 0 0;padding-left:20px;border-left:2px solid var(--brass-soft)}
 .who-facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .who-facts li{border-top:1px solid var(--line);padding-top:12px;color:var(--ink-soft);font-size:1rem}
@@ -553,8 +559,13 @@ input[type=range].dial::-moz-range-thumb{width:22px;height:22px;border-radius:50
   <section class="who" aria-labelledby="who-h">
     <div class="wrap">
       <figure class="who-photo" data-rv>
-        <img src="/assets/photos/samantha-troutman.jpg" alt="Samantha Troutman, Co-Founder and CEO of Caring Companions" width="400" height="400" loading="lazy">
+        <img src="/assets/photos/samantha-troutman-2026.jpg" alt="Samantha Troutman, Co-Founder and CEO of Caring Companions" width="400" height="400" loading="lazy">
         <figcaption><b>Samantha Troutman</b>Co-Founder and CEO</figcaption>
+        <figure class="who-coord">
+          <img src="/assets/photos/krystal-care-coordinator.jpg" alt="Krystal, Hartwell care coordinator at Caring Companions" width="500" height="500" loading="lazy">
+          <figcaption><span class="k">Your coordinator</span><b>Krystal</b>Care Coordinator</figcaption>
+          <p>Krystal brings warmth, thoughtfulness and a personal touch to everything she does.</p>
+        </figure>
       </figure>
       <div>
         <p class="label">Who we are</p>
