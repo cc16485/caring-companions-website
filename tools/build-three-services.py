@@ -154,7 +154,8 @@ OLD_EOL = '<a href="/guides/planning-for-end-of-life-care">End-of-Life Care<span
 DEM = '<a href="/care-paths/dementia">Dementia &amp; Memory Care<span class="cc-dd-sub">Patient help with memory loss</span></a>\n'
 HOSP = '<a href="/guides/hospital-discharge">After a Hospital Stay<span class="cc-dd-sub">Settling back in after surgery or rehab</span></a>\n'
 TWO = ('<a href="/services/care-for-couples">Care for Couples<span class="cc-dd-sub">One caregiver helping you both</span></a>\n'
-       '<a href="/services/care-wherever-they-live">Care Wherever They Live<span class="cc-dd-sub">Assisted living, nursing home or hospital</span></a>\n')
+       '<a href="/services/care-wherever-they-live">Care Wherever They Live<span class="cc-dd-sub">Assisted living, nursing home or hospital</span></a>\n'
+       '<a href="/hartwell/">Hartwell Live-In<span class="cc-dd-sub">A live-in companion you choose, 2 to 7 days a week</span></a>\n')
 n = 0
 for f in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
     t = open(f, encoding='utf-8').read()
