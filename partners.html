@@ -213,6 +213,15 @@
 </div>
 <label class="ps-lab" for="ps-prog">Families you help mostly</label>
 <select class="ps-sel" id="ps-prog" name="program" style="margin-bottom:18px"><option value="In-Home">Pay privately, insurance or VA</option><option value="CDS">On Medicaid</option><option value="In-Home">Both</option></select>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:max(15px,var(--fs-read,0px));line-height:1.5;color:#2c3d4d;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="ps-mail" name="mail" style="width:20px;height:20px;margin-top:2px;flex:none"> <span>Please mail our office your brochures and folders for families.</span></label>
+<div id="ps-addr" style="display:none">
+<div class="ps-grid">
+<div style="grid-column:1/-1"><label class="ps-lab" for="ps-a1">Mailing address *</label><input class="ps-in" id="ps-a1" name="address1" autocomplete="street-address" placeholder="Street and suite"></div>
+<div><label class="ps-lab" for="ps-st">State</label><input class="ps-in" id="ps-st" name="state" value="MO" autocomplete="address-level1"></div>
+<div><label class="ps-lab" for="ps-zip">ZIP *</label><input class="ps-in" id="ps-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
+</div>
+<p class="ps-small" style="margin:-4px 0 14px">We'll use the City above too.</p>
+</div>
 <div class="ps-hp" aria-hidden="true"><label>Leave empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 <button class="ps-btn" type="submit" id="ps-go">Send me the partner update</button>
 <p class="ps-small">One email a month from Caring Companions, signed by our care coordinator. You can unsubscribe from any email with one click. Please don't put patient details in this form.</p>
@@ -280,14 +289,18 @@
 (function(){'use strict';
 var t0=Date.now(), f=document.getElementById('ps-form'), msg=document.getElementById('ps-msg'), go=document.getElementById('ps-go');
 var URL='https://zngsgedlsxinbygwmxwn.supabase.co/functions/v1/partner-signup';
+var mailBox=document.getElementById('ps-mail'), addr=document.getElementById('ps-addr');
+mailBox.addEventListener('change',function(){addr.style.display=mailBox.checked?'block':'none';});
 f.addEventListener('submit',function(e){e.preventDefault();
- var d={}; ['name','email','org','role','category','city','program','hp'].forEach(function(k){var el=f.elements[k]; d[k]=el?String(el.value||'').trim():'';});
+ var d={}; ['name','email','org','role','category','city','program','hp','address1','state','zip'].forEach(function(k){var el=f.elements[k]; d[k]=el?String(el.value||'').trim():'';});
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.style.color='#a3332b';msg.textContent='Please enter a work email address.';return;}
  if(!d.org){msg.style.color='#a3332b';msg.textContent='Please enter your organization.';return;}
  if(!d.category){msg.style.color='#a3332b';msg.textContent='Please pick the kind of organization.';return;}
+ d.mail=mailBox.checked;
+ if(d.mail && (!d.address1 || !d.city || !/^\d{5}(-\d{4})?$/.test(d.zip))){msg.style.color='#a3332b';msg.textContent='Please enter the full mailing address and City for the brochures.';return;}
  d.ms=Date.now()-t0; go.disabled=true; msg.style.color='#2c3d4d'; msg.textContent='Sending...';
  fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {ok:false};});}).then(function(j){
-  if(j&&j.ok){f.innerHTML='<p style="font-size:18px;line-height:1.6;color:#0D365F;margin:0"><strong>Thank you!</strong> You\'re on the list. Your first partner update comes from office@mo-care.com.</p>'; if(window.gtag){try{gtag('event','partner_signup');}catch(x){}} return;}
+  if(j&&j.ok){f.innerHTML='<p style="font-size:18px;line-height:1.6;color:#0D365F;margin:0"><strong>Thank you!</strong> You\'re on the list. Your first partner update comes from office@mo-care.com.'+(d.mail?' We\'ll get the brochures and folders in the mail to you.':'')+'</p>'; if(window.gtag){try{gtag('event','partner_signup');}catch(x){}} return;}
   go.disabled=false; msg.style.color='#a3332b'; msg.textContent=(j&&j.error)||'We could not save that just now. Please email office@mo-care.com.';
  }).catch(function(){go.disabled=false;msg.style.color='#a3332b';msg.textContent='We could not save that just now. Please email office@mo-care.com.';});
 });})();
